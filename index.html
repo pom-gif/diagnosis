@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ビジネス設計力診断 | ポンポンさん</title>
+    <meta name="description" content="50の質問で、あなたのビジネスの「設計の穴」を可視化する無料診断ツール">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+        <div id="progress-text">0%</div>
+    </div>
+
+    <!-- Landing -->
+    <section id="screen-landing" class="screen active">
+        <div class="container">
+            <div class="landing-hero">
+                <p class="label-tag">BUSINESS DESIGN DIAGNOSTIC</p>
+                <h1>あなたのビジネスの<br><span class="accent">「設計の穴」</span>を<br>可視化する</h1>
+                <p class="subtitle">50の質問であなたのビジネスの構造的な課題を特定し、<br class="pc-only">領域別の具体的なフィードバックをお届けします。</p>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-text">5つの設計領域を<br>スコア化</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <div class="feature-text">あなたのビジネスの<br>タイプを判定</div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💡</div>
+                        <div class="feature-text">領域別の具体的な<br>フィードバック</div>
+                    </div>
+                </div>
+                <p class="time-note">所要時間：約10分</p>
+                <button class="btn-primary" onclick="startDiagnosis()">
+                    診断を始める
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+            <p class="credit">Produced by ポンポンさん</p>
+        </div>
+    </section>
+
+    <!-- Step 1: Profile -->
+    <section id="screen-step1" class="screen">
+        <div class="container">
+            <div class="step-header">
+                <span class="step-label">STEP 1 / 4</span>
+                <h2>あなたのプロフィール</h2>
+                <p class="step-desc">現在のビジネスの状況を教えてください。</p>
+            </div>
+            <div id="profile-questions"></div>
+            <div class="nav-buttons">
+                <button class="btn-secondary" onclick="prevStep()">← 戻る</button>
+                <button class="btn-primary" onclick="nextStep()" id="btn-step1-next" disabled>次へ →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step 2: 感覚型チェック -->
+    <section id="screen-step2" class="screen">
+        <div class="container">
+            <div class="step-header">
+                <span class="step-label">STEP 2 / 4</span>
+                <h2>感覚型セルフチェック</h2>
+                <p class="step-desc">以下の15問に「はい」か「いいえ」で直感的に答えてください。</p>
+            </div>
+            <div id="sensory-questions"></div>
+            <div class="nav-buttons">
+                <button class="btn-secondary" onclick="prevStep()">← 戻る</button>
+                <button class="btn-primary" onclick="nextStep()" id="btn-step2-next" disabled>次へ →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step 3: 5領域診断 -->
+    <section id="screen-step3" class="screen">
+        <div class="container">
+            <div class="step-header">
+                <span class="step-label">STEP 3 / 4</span>
+                <h2>5つの設計領域を診断</h2>
+                <p class="step-desc">各質問に 1（全くできていない）〜 5（完全にできている）で回答してください。</p>
+            </div>
+            <div id="design-area-tabs"></div>
+            <div id="design-questions"></div>
+            <div class="nav-buttons">
+                <button class="btn-secondary" onclick="prevDesignArea()" id="btn-design-prev">← 戻る</button>
+                <button class="btn-primary" onclick="nextDesignArea()" id="btn-design-next">次の領域へ →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step 4: 統合度チェック -->
+    <section id="screen-step4" class="screen">
+        <div class="container">
+            <div class="step-header">
+                <span class="step-label">STEP 4 / 4</span>
+                <h2>知識の統合度チェック</h2>
+                <p class="step-desc">以下の10問に「はい」か「いいえ」で答えてください。</p>
+            </div>
+            <div id="integration-questions"></div>
+            <div class="nav-buttons">
+                <button class="btn-secondary" onclick="prevStep()">← 戻る</button>
+                <button class="btn-primary" onclick="showResults()" id="btn-step4-next" disabled>
+                    診断結果を見る →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results -->
+    <section id="screen-results" class="screen">
+        <div class="container">
+            <div class="results-header">
+                <span class="step-label">DIAGNOSTIC RESULT</span>
+                <h2>あなたの診断結果</h2>
+            </div>
+
+            <div class="result-overview">
+                <div class="score-cards">
+                    <div class="score-card">
+                        <div class="score-card-label">感覚型スコア</div>
+                        <div class="score-card-value" id="sensory-score">—</div>
+                        <div class="score-card-sub" id="sensory-level">/ 15</div>
+                    </div>
+                    <div class="score-card main-score">
+                        <div class="score-card-label">設計力スコア</div>
+                        <div class="score-card-value" id="design-total-score">—</div>
+                        <div class="score-card-sub">/ 125</div>
+                    </div>
+                    <div class="score-card">
+                        <div class="score-card-label">統合度スコア</div>
+                        <div class="score-card-value" id="integration-score">—</div>
+                        <div class="score-card-sub" id="integration-level">/ 10</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-section">
+                <h3>設計力レーダーチャート</h3>
+                <div class="chart-container">
+                    <canvas id="radar-chart"></canvas>
+                </div>
+                <div class="area-score-list" id="area-score-list"></div>
+            </div>
+
+            <div class="result-section">
+                <h3>あなたのタイプ</h3>
+                <div class="type-card" id="type-card"></div>
+            </div>
+
+            <div class="result-section">
+                <h3>感覚型チェック結果</h3>
+                <div class="feedback-card" id="sensory-feedback"></div>
+            </div>
+
+            <div class="result-section">
+                <h3>設計領域別フィードバック</h3>
+                <div id="area-feedbacks"></div>
+            </div>
+
+            <div class="result-section">
+                <h3>知識の統合度</h3>
+                <div class="feedback-card" id="integration-feedback"></div>
+            </div>
+
+            <div class="result-section">
+                <h3 class="accent">あなたの次のステップ</h3>
+                <div class="cta-card" id="next-steps"></div>
+            </div>
+
+            <div class="result-section final-message">
+                <div id="final-message"></div>
+            </div>
+
+            <div class="result-actions">
+                <button class="btn-primary" onclick="restartDiagnosis()">もう一度診断する</button>
+            </div>
+
+            <p class="credit">© 2026 ポンポン All Rights Reserved.</p>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
